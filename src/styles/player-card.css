@@ -1,0 +1,144 @@
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.rank-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  flex-shrink: 0;
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.player-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.player-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--current-text);
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: fit-content;
+}
+
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.total-score {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.avg-score {
+  font-size: 12px;
+  color: var(--current-text-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .player-card {
+    gap: 10px;
+  }
+
+  .rank-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+    min-width: 36px;
+  }
+
+  .player-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+    min-width: 36px;
+  }
+
+  .player-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .badge {
+    font-size: 10px;
+  }
+
+  .total-score {
+    font-size: 18px;
+  }
+
+  .avg-score {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .player-card {
+    gap: 8px;
+  }
+
+  .rank-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    min-width: 32px;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+  }
+
+  .player-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+    min-width: 32px;
+  }
+
+  .player-name {
+    font-size: 12px;
+  }
+
+  .total-score {
+    font-size: 16px;
+  }
+}

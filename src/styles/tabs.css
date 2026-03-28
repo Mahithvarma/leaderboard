@@ -1,0 +1,145 @@
+.tabs-container {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  background: var(--current-bg);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dark .tabs-container {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-width: min-content;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: slideInTab 0.3s ease-out;
+}
+
+@keyframes slideInTab {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.tab-label {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--current-text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab-label:hover {
+  color: var(--current-text);
+}
+
+.tab.active .tab-label {
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.dark .tab.active .tab-label {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.tab-label::after {
+  content: '';
+  position: absolute;
+  bottom: -13px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px 2px 0 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tab.active .tab-label::after {
+  opacity: 1;
+}
+
+.tab-close {
+  background: transparent;
+  border: none;
+  color: var(--current-text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.tab-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.tab-add {
+  background: transparent;
+  border: 2px dashed rgba(99, 102, 241, 0.3);
+  color: var(--primary);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.tab-add:hover {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.new-tab-input {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+  animation: slideInTab 0.3s ease-out;
+}
+
+.new-tab-input input {
+  width: 120px;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .tabs {
+    padding: 12px 16px;
+  }
+
+  .tab-label {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .new-tab-input input {
+    width: 100px;
+  }
+}

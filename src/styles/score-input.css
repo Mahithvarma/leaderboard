@@ -1,0 +1,149 @@
+.score-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.player-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+  min-width: 36px;
+}
+
+.player-name-mini {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+  color: var(--current-text);
+  min-width: 80px;
+}
+
+.score-input {
+  width: 80px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--current-bg-alt);
+  color: var(--current-text);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.score-input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.score-display-only {
+  width: 70px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--current-text);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .score-display-only {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Number input spinner styling */
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.score-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+@media (max-width: 768px) {
+  .score-input-row {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .player-mini {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+    min-width: 32px;
+  }
+
+  .player-name-mini {
+    font-size: 12px;
+    min-width: 70px;
+  }
+
+  .score-input {
+    width: 70px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .score-display-only {
+    width: 70px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .score-input-row {
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .player-mini {
+    width: 30px;
+    height: 30px;
+    font-size: 10px;
+    min-width: 30px;
+  }
+
+  .player-name-mini {
+    font-size: 11px;
+    min-width: 60px;
+  }
+
+  .score-input {
+    width: 60px;
+    min-height: 40px;
+    font-size: 16px;
+  }
+
+  .score-display-only {
+    width: 60px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+}

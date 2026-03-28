@@ -81,33 +81,35 @@ export const updateScore = async (req, res) => {
 export const createOrUpdateScore = async (req, res) => {
   try {
     const { playerId, roundId, score } = req.body
-    
+
     if (!validateObjectId(playerId)) {
       return res.status(400).json({ success: false, message: 'Invalid player ID' })
     }
-    
+
     if (!validateObjectId(roundId)) {
       return res.status(400).json({ success: false, message: 'Invalid round ID' })
     }
-    
-    const errors = validateScoreData({ score })
+
+    // Convert to number and validate (supports decimals)
+    const numericScore = Number(score)
+    const errors = validateScoreData({ score: numericScore })
     if (errors.length > 0) {
       return res.status(400).json({ success: false, errors })
     }
-    
+
     let scoreDoc = await Score.findOne({ playerId, roundId })
-    
+
     if (scoreDoc) {
-      scoreDoc.score = score
+      scoreDoc.score = numericScore
       await scoreDoc.save()
     } else {
-      scoreDoc = new Score({ playerId, roundId, score })
+      scoreDoc = new Score({ playerId, roundId, score: numericScore })
       await scoreDoc.save()
     }
-    
+
     await scoreDoc.populate('playerId', 'name avatar color')
     await scoreDoc.populate('roundId', 'name number')
-    
+
     res.json({ success: true, data: scoreDoc })
   } catch (error) {
     res.status(500).json({ success: false, message: error.message })

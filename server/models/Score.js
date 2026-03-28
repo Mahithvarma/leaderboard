@@ -14,7 +14,11 @@ const scoreSchema = new mongoose.Schema(
     },
     score: {
       type: Number,
-      default: 0
+      default: 0,
+      set: (value) => {
+        // Round to 1 decimal place
+        return Math.round(value * 10) / 10
+      }
     }
   },
   {

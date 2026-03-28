@@ -28,22 +28,25 @@ app.use(cors({
 await connectDB()
 await initializeAdmin()
 
-// Initialize admin password from ENV on first start
+// Initialize/update admin password from ENV on every start
 async function initializeAdmin() {
   try {
-    const existingAdmin = await AdminAuth.findOne()
-    
+    const adminPassword = process.env.ADMIN_PASSWORD
+    const salt = await bcryptjs.genSalt(10)
+    const passwordHash = await bcryptjs.hash(adminPassword, salt)
+
+    let existingAdmin = await AdminAuth.findOne()
+
     if (!existingAdmin) {
-      const adminPassword = process.env.ADMIN_PASSWORD
-      const salt = await bcryptjs.genSalt(10)
-      const passwordHash = await bcryptjs.hash(adminPassword, salt)
-      
+      // Create new admin
       const adminAuth = new AdminAuth({ passwordHash })
       await adminAuth.save()
-      
       console.log('✓ Admin password initialized from ENV')
     } else {
-      console.log('✓ Admin already exists')
+      // Update existing admin with new password from ENV
+      existingAdmin.passwordHash = passwordHash
+      await existingAdmin.save()
+      console.log('✓ Admin password updated from ENV')
     }
   } catch (error) {
     console.error('✗ Admin initialization error:', error.message)

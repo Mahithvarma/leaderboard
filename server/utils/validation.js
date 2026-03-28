@@ -46,11 +46,27 @@ export const validateRoundData = (data) => {
 
 export const validateScoreData = (data) => {
   const errors = []
-  
-  if (typeof data.score !== 'number' || data.score < 0) {
-    errors.push('Score must be a non-negative number')
+
+  if (typeof data.score !== 'number' || isNaN(data.score)) {
+    errors.push('Score must be a valid number')
   }
-  
+
+  if (data.score < 0) {
+    errors.push('Score must be non-negative')
+  }
+
+  if (data.score > 999999) {
+    errors.push('Score must be less than 999999')
+  }
+
+  // Check decimal places - max 1 decimal
+  if (data.score % 1 !== 0) {
+    const decimalPlaces = data.score.toString().split('.')[1].length
+    if (decimalPlaces > 1) {
+      errors.push('Score can have maximum 1 decimal place')
+    }
+  }
+
   return errors
 }
 

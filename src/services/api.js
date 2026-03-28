@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api'
+const API_BASE_URL = 'https://leaderboard-backend-9xor.onrender.com'
 
 let adminPassword = null
 
